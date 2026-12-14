@@ -4,7 +4,14 @@
     @include('partials.alerts')
     <div class="card border-0 shadow-sm">
         <div class="card-body">
-            <h4>{{ $title }}</h4>
+            <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                <h4 class="mb-0">{{ $title }}</h4>
+                @if (!empty($module))
+                    <a href="{{ route('excel.import.sample', $module) }}" class="btn btn-outline-secondary btn-sm">
+                        <i class="ti ti-download me-1"></i>Download Sample Excel
+                    </a>
+                @endif
+            </div>
             <form action="{{ $action }}" method="POST" enctype="multipart/form-data" novalidate>
                 @csrf
                 <div class="mb-3">
@@ -14,7 +21,7 @@
                 </div>
                 <button class="btn btn-primary" type="submit">Import</button>
             </form>
-            <p class="text-muted mt-3 mb-0">Required columns: name, phone, status. Existing phone numbers are updated.</p>
+            <p class="text-muted mt-3 mb-0">Upload a valid <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file matching the sample template columns.</p>
         </div>
     </div>
 @endsection

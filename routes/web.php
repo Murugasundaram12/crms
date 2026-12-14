@@ -204,7 +204,9 @@ Route::middleware('auth')->group(function () {
         });
         Route::middleware('permission:projects-list')->group(function () {
             Route::get('/', [ProjectController::class, 'index'])->name('index');
-            Route::get('/{project}', [ProjectController::class, 'show'])->name('show');
+            Route::get('/{project}', [ProjectController::class, 'show'])
+                ->whereNumber('project')
+                ->name('show');
             Route::get('/{project}/final-bill', [ProjectController::class, 'finalBill'])->name('final-bill');
             Route::get('/{project}/invoice', [ProjectPdfController::class, 'generate'])->name('invoice');
         });
@@ -249,7 +251,9 @@ Route::middleware('auth')->group(function () {
         });
         Route::middleware('permission:clients-list')->group(function () {
             Route::get('/', [ClientController::class, 'index'])->name('index');
-            Route::get('/{client}', [ClientController::class, 'show'])->name('show');
+            Route::get('/{client}', [ClientController::class, 'show'])
+                ->whereNumber('client')
+                ->name('show');
         });
         Route::middleware('permission:clients-edit')->group(function () {
             Route::get('/{client}/edit', [ClientController::class, 'edit'])->name('edit');
@@ -432,7 +436,9 @@ Route::middleware('auth')->group(function () {
         });
         Route::middleware('permission:employees-list')->group(function () {
             Route::get('/', [EmployeeController::class, 'index'])->name('index');
-            Route::get('/{employee}', [EmployeeController::class, 'show'])->name('show');
+            Route::get('/{employee}', [EmployeeController::class, 'show'])
+                ->whereNumber('employee')
+                ->name('show');
         });
         Route::middleware('permission:employees-edit')->group(function () {
             Route::get('/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
@@ -450,7 +456,9 @@ Route::middleware('auth')->group(function () {
         });
         Route::middleware('permission:tasks-list')->group(function () {
             Route::get('/', [TaskController::class, 'index'])->name('index');
-            Route::get('/{task}', [TaskController::class, 'show'])->name('show');
+            Route::get('/{task}', [TaskController::class, 'show'])
+                ->whereNumber('task')
+                ->name('show');
         });
         Route::middleware('permission:tasks-edit')->group(function () {
             Route::get('/{task}/edit', [TaskController::class, 'edit'])->name('edit');
@@ -691,7 +699,7 @@ Route::middleware('auth')->group(function () {
         });
         Route::middleware('permission:vendors-edit')->group(function () {
             Route::get('/edit/{id}', [VendorController::class, 'edit'])->name('edit');
-            Route::post('/update/{id}', [VendorController::class, 'update'])->name('update');
+            Route::match(['post', 'put'], '/update/{id}', [VendorController::class, 'update'])->name('update');
         });
         Route::middleware('permission:vendors-delete')->group(function () {
             Route::delete('/destroy/{id}', [VendorController::class, 'destroy'])->name('destroy');

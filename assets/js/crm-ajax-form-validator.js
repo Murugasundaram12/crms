@@ -300,7 +300,8 @@
         });
 
         if (unmatchedErrors.length > 0) {
-            showFormAlert(form, 'danger', unmatchedErrors.join(' | '));
+            const uniqueErrors = [...new Set(unmatchedErrors)];
+            showFormAlert(form, 'danger', uniqueErrors.join(' | '));
         }
 
         focusFirstInvalid(form);

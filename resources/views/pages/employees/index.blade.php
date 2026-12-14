@@ -264,6 +264,9 @@
 
     @can('employees-edit')
     @foreach ($users as $employee)
+        @php
+            $selectedRole = old('role', $employee->roles->first()?->name ?? $employee->role);
+        @endphp
         <div class="modal fade" id="edit_employee_{{ $employee->id }}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content border-0 shadow">

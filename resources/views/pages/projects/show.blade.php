@@ -358,7 +358,7 @@
                                         <h6 class="mb-3">Final Bill Amount</h6>
                                         <div class="row text-center">
                                             <div class="col-4">
-                                                <div class="fw-semibold text-primary fs-20">
+                                                <div class="fw-semibold text-primary fs-20" id="final-bill-amount">
                                                     ₹{{ number_format($project->final_bill, 2) }}</div>
                                                 <small class="text-muted">Final Bill</small>
                                             </div>
@@ -580,5 +580,46 @@
 @push('scripts')
     <script src="{{ asset('assets/plugins/select2/js/select2.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/choices.js/public/assets/scripts/choices.min.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var refreshBtn = document.getElementById('refresh-bill');
+            var billEl = document.getElementById('final-bill-amount');
+            if (!refreshBtn || !billEl) return;
+
+            refreshBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                var originalText = refreshBtn.textContent;
+                refreshBtn.classList.add('disabled');
+                refreshBtn.textContent = 'Refreshing...';
+
+                fetch(refreshBtn.href, {
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(function(res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function(data) {
+                    var val = Number(data.final_bill || 0);
+                    billEl.textContent = '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    if (typeof window.showToast === 'function') {
+                        window.showToast('Final bill refreshed successfully.', 'success');
+                    }
+                })
+                .catch(function() {
+                    if (typeof window.showToast === 'function') {
+                        window.showToast('Unable to refresh final bill.', 'error');
+                    }
+                })
+                .finally(function() {
+                    refreshBtn.classList.remove('disabled');
+                    refreshBtn.textContent = originalText;
+                });
+            });
+        });
+    </script>
 @endpush
 
