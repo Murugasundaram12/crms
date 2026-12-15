@@ -227,8 +227,8 @@
                 </div>
                 @if($permissionGroups->isNotEmpty())
                     <div class="col-12">
-                        <label class="form-label">Extra User Permissions <span class="text-danger">*</span></label>
-                        <p class="text-muted fs-13 mb-2">Additional permissions for this user only. Role permissions still apply. (At least one required)</p>
+                        <label class="form-label">Extra User Permissions</label>
+                        <p class="text-muted fs-13 mb-2">Additional permissions for this user only (optional). Role permissions still apply.</p>
                         @error('direct_permissions')
                             <div class="invalid-feedback d-block mb-2" id="employee_direct_permissions_error">{{ $message }}</div>
                         @enderror
@@ -424,20 +424,3 @@
         </script>
     @endif
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const addForm = document.querySelector('form[action="{{ route('employees.store') }}"]');
-            if (addForm) {
-                addForm.addEventListener('submit', function (e) {
-                    const checkedPermissions = addForm.querySelectorAll('input[name="direct_permissions[]"]:checked');
-                    if (checkedPermissions.length === 0) {
-                        e.preventDefault();
-                        alert('Please select at least one Extra User Permission.');
-                    }
-                });
-            }
-        });
-    </script>
-@endpush

@@ -239,16 +239,16 @@ class EmployeeController extends Controller
             'status' => ['required', Rule::in(['active', 'inactive'])],
             'avatar' => ['nullable', 'image', 'max:2048'],
             'password' => [$employee ? 'nullable' : 'required', 'string', 'min:6', 'confirmed'],
-            'direct_permissions' => [$employee ? 'nullable' : 'required', 'array', 'min:1'],
+            'direct_permissions' => ['nullable', 'array'],
             'direct_permissions.*' => ['integer', 'exists:permissions,id'],
         ], [
             'phone.regex' => 'Enter a valid 10 digit Indian mobile number.',
             'hire_date.required' => 'Hire date is required.',
             'address.required' => 'Address is required.',
-            'direct_permissions.required' => 'At least one extra user permission must be selected.',
-            'direct_permissions.min' => 'At least one extra user permission must be selected.',
         ]);
 
+        // Default nullable hourly_rate to 0 so non-null DB column never fails
+        $validatedData['hourly_rate'] = $validatedData['hourly_rate'] ?? 0;
 
         // Do not overwrite the password when the edit form leaves it empty.
         if (blank($validatedData['password'] ?? null)) {
